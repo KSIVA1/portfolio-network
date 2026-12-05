@@ -17,7 +17,7 @@
     "check:package": "npm run build:package && git diff --exit-code HEAD -- dist && git ls-files --others --exclude-standard -- dist | node -e \"if(require('node:fs').readFileSync(0,'utf8').trim()) process.exit(1)\""
   },
   "devDependencies": {
-    "@types/node": "22.15.30",
+    "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
