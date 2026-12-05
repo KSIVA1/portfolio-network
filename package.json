@@ -1,6 +1,6 @@
 {
   "name": "portfolio-network",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -11,14 +11,46 @@
     "typecheck": "tsc --noEmit",
     "validate": "node --experimental-strip-types scripts/validate.ts",
     "build:manifest": "node --experimental-strip-types scripts/build-manifest.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:package": "node scripts/build-validator.mjs && tsc -p tsconfig.build.json",
+    "test:astro": "node scripts/test-astro.mjs",
+    "check:package": "npm run build:package && git diff --exit-code HEAD -- dist && git ls-files --others --exclude-standard -- dist | node -e \"if(require('node:fs').readFileSync(0,'utf8').trim()) process.exit(1)\""
   },
   "devDependencies": {
     "@types/node": "22.15.30",
+    "@vitest/coverage-v8": "5.1.2",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "fast-check": "4.11.0",
+    "playwright": "1.65.2",
     "typescript": "5.9.3",
     "vitest": "5.1.2",
     "yaml": "2.9.1"
+  },
+  "files": [
+    "dist",
+    "src/astro",
+    "LICENSE",
+    "README.md",
+    "src/core/manifest-validator.d.ts"
+  ],
+  "exports": {
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./astro/NetworkCard.astro": "./src/astro/NetworkCard.astro",
+    "./astro/NetworkFooter.astro": "./src/astro/NetworkFooter.astro",
+    "./astro/NetworkProjects.astro": "./src/astro/NetworkProjects.astro",
+    "./astro/network.css": "./src/astro/network.css",
+    "./astro": "./src/astro/index.ts"
+  },
+  "imports": {
+    "#manifest-validator": {
+      "types": "./src/core/manifest-validator.d.ts",
+      "default": "./dist/manifest-validator.js"
+    }
   }
 }
