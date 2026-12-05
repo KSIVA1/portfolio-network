@@ -1,7 +1,7 @@
 # Copy and placements approved. Dates are placeholders until activation is approved.
 - id: cpl-seller-fees
   destination: commerceprofitlab
-  status: approved
+  status: active
   publishers:
     - clientops
   placements:
@@ -10,8 +10,8 @@
   priority: 1
   growthBoost: 1
   boostExpiresAt: null
-  startsAt: 2027-01-01T00:00:00Z
-  endsAt: 2027-04-01T00:00:00Z
+  startsAt: 2026-12-05T22:54:45Z
+  endsAt: 2026-12-15T23:09:45Z
   timeZone: UTC
   creatives:
     - cr-cpl-etsy-a1
