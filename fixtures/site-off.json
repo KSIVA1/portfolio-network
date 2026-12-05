@@ -1,0 +1,188 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "version": "2027-01-11.1-3f9c2ab",
+    "commit": "3f9c2ab000000000000000000000000000000000",
+    "publishedAt": "2027-01-11T00:00:00Z",
+    "expiresAt": "2027-04-11T00:00:00Z",
+    "minPackage": "1.0.0",
+    "generator": "portfolio-network/scripts/build-manifest.ts"
+  },
+  "network": {
+    "enabled": true,
+    "label": "From our network",
+    "footerHeading": "Our other free tools",
+    "ownershipLine": "Built by the same maker as {sourceBrand}.",
+    "policy": {
+      "epsilon": 0.1,
+      "relevanceThreshold": 1,
+      "expiryLookaheadDays": 7
+    }
+  },
+  "publishers": {
+    "clientops": {
+      "enabled": false
+    },
+    "supplycalc": {
+      "enabled": true
+    },
+    "commerceprofitlab": {
+      "enabled": true
+    },
+    "inboxfornow": {
+      "enabled": true
+    }
+  },
+  "assets": [
+    {
+      "id": "clientops",
+      "brand": "ClientOps Devtools",
+      "status": "active",
+      "origin": "https://clientops.dev",
+      "descriptor": "developer utilities",
+      "approvedLandingPaths": [
+        "/",
+        "/tools/jwt-decoder/"
+      ],
+      "directory": true,
+      "monogram": {
+        "text": "CO",
+        "bg": "#533AFD",
+        "fg": "#FFFFFF"
+      }
+    },
+    {
+      "id": "supplycalc",
+      "brand": "SupplyCalc",
+      "status": "active",
+      "origin": "https://supplycalc.com",
+      "descriptor": "home material calculators",
+      "approvedLandingPaths": [
+        "/",
+        "/concrete-calculator/"
+      ],
+      "directory": true
+    },
+    {
+      "id": "commerceprofitlab",
+      "brand": "CommerceProfitLab",
+      "status": "active",
+      "origin": "https://commerceprofitlab.com",
+      "descriptor": "marketplace fee & profit calculators",
+      "approvedLandingPaths": [
+        "/",
+        "/platforms/etsy-fee-calculator/"
+      ],
+      "directory": true,
+      "monogram": {
+        "text": "CP",
+        "bg": "#533AFD",
+        "fg": "#FFFFFF"
+      }
+    },
+    {
+      "id": "inboxfornow",
+      "brand": "InboxForNow",
+      "status": "active",
+      "origin": "https://inboxfornow.com",
+      "descriptor": "disposable inbox",
+      "approvedLandingPaths": [
+        "/",
+        "/guides/testing-signup-emails/"
+      ],
+      "directory": true
+    }
+  ],
+  "placements": [
+    {
+      "id": "clientops.tool.after-related",
+      "site": "clientops",
+      "format": "card",
+      "routeCategories": [
+        "tool:*"
+      ],
+      "enabled": true,
+      "noFillWeight": 0
+    },
+    {
+      "id": "supplycalc.calculator.page-end",
+      "site": "supplycalc",
+      "format": "card",
+      "routeCategories": [
+        "calculator:*"
+      ],
+      "enabled": true,
+      "noFillWeight": 1
+    },
+    {
+      "id": "inboxfornow.guide.end",
+      "site": "inboxfornow",
+      "format": "card",
+      "routeCategories": [
+        "guide:*"
+      ],
+      "enabled": true,
+      "noFillWeight": 0
+    },
+    {
+      "id": "clientops.site.footer",
+      "site": "clientops",
+      "format": "footer",
+      "routeCategories": [
+        "tool:*"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "clientops.about.projects",
+      "site": "clientops",
+      "format": "projects",
+      "routeCategories": [
+        "about"
+      ],
+      "enabled": true
+    }
+  ],
+  "relevance": [
+    {
+      "source": "clientops",
+      "destination": "commerceprofitlab",
+      "routeCategories": [
+        "tool:json"
+      ],
+      "r": 1
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "cpl-seller-fees",
+      "destination": "commerceprofitlab",
+      "status": "active",
+      "publishers": [
+        "clientops"
+      ],
+      "placements": [
+        "clientops.tool.after-related"
+      ],
+      "priority": 1,
+      "growthBoost": 1,
+      "boostExpiresAt": null,
+      "performance": 1,
+      "startsAt": "2027-01-11T00:00:00Z",
+      "endsAt": "2027-04-11T00:00:00Z",
+      "excludeRouteCategories": [
+        "tool:security",
+        "tool:hash"
+      ],
+      "creatives": [
+        {
+          "id": "cr-cpl-etsy-a1",
+          "headline": "See your Etsy fees before you price",
+          "description": "Free to try.",
+          "cta": "Try the Etsy fee calculator",
+          "href": "https://commerceprofitlab.com/platforms/etsy-fee-calculator/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+- id: cr-cpl-etsy-a1
+  campaign: cpl-seller-fees
+  format: card
+  headline: Estimate Etsy selling fees
+  description: Review a sample fee and profit breakdown.
+  cta: Try the Etsy fee calculator
+  landingPath: /platforms/etsy-fee-calculator/
+  image: null
+  status: draft
+  factsVerifiedAt: null
+  approvedBy: null
+- id: cr-ifn-test-a1
+  campaign: ifn-test-signups
+  format: card
+  headline: Test a signup flow
+  description: Read the guide to testing signup emails.
+  cta: Read the InboxForNow guide
+  landingPath: /guides/testing-signup-emails/
+  image: null
+  status: draft
+  factsVerifiedAt: null
+  approvedBy: null
+- id: cr-co-base64-a1
+  campaign: clientops-dev-tools
+  format: card
+  headline: Inspect Base64 text
+  description: Encode or decode a Base64 string in your browser.
+  cta: Try ClientOps Base64
+  landingPath: /tools/base64/
+  image: null
+  status: draft
+  factsVerifiedAt: null
+  approvedBy: null
+- id: cr-ifn-one-time-a1
+  campaign: ifn-one-time-signups
+  format: card
+  headline: Open a temporary inbox
+  description: Use a temporary inbox for a one-time signup.
+  cta: Open InboxForNow
+  landingPath: /
+  image: null
+  status: draft
+  factsVerifiedAt: null
+  approvedBy: null

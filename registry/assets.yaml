@@ -1,0 +1,62 @@
+- id: clientops
+  brand: ClientOps Devtools
+  status: active
+  origin: https://clientops.dev
+  category: developer-tools
+  audiences:
+    primary:
+      - developer
+    secondary:
+      - qa-tester
+  descriptor: developer utilities
+  approvedLandingPaths:
+    - /
+    - /tools/base64/
+  directory: true
+  owner: portfolio owner
+- id: supplycalc
+  brand: SupplyCalc
+  status: active
+  origin: https://supplycalc.com
+  category: home-improvement
+  audiences:
+    primary:
+      - diy-homeowner
+    secondary:
+      - contractor
+  descriptor: home material calculators
+  approvedLandingPaths:
+    - /
+    - /concrete-calculator/
+  directory: true
+- id: commerceprofitlab
+  brand: CommerceProfitLab
+  status: active
+  origin: https://commerceprofitlab.com
+  category: ecommerce
+  audiences:
+    primary:
+      - online-seller
+    secondary:
+      - small-business
+  descriptor: marketplace fee & profit calculators
+  approvedLandingPaths:
+    - /
+    - /platforms/etsy-fee-calculator/
+  directory: true
+- id: inboxfornow
+  brand: InboxForNow
+  status: active
+  origin: https://inboxfornow.com
+  category: privacy-utility
+  audiences:
+    primary:
+      - privacy-conscious
+    secondary:
+      - developer
+      - qa-tester
+  descriptor: disposable inbox
+  approvedLandingPaths:
+    - /
+    - /guides/testing-signup-emails/
+  directory: true

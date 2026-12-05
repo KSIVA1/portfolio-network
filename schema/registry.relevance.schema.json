@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "registry.relevance",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "source",
+      "destination",
+      "routeCategories",
+      "r"
+    ],
+    "properties": {
+      "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24,
+        "pattern": "^[a-z][a-z0-9]{2,23}$"
+      },
+      "destination": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24,
+        "pattern": "^[a-z][a-z0-9]{2,23}$"
+      },
+      "routeCategories": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z]+(?:-[a-z]+)*(?::(?:[a-z0-9-]+|\\*))?$"
+        },
+        "minItems": 1,
+        "maxItems": 48,
+        "uniqueItems": true
+      },
+      "r": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 3
+      }
+    }
+  },
+  "minItems": 0,
+  "maxItems": 5000
+}

@@ -1,0 +1,158 @@
+publishers:
+  clientops:
+    enabled: true
+  supplycalc:
+    enabled: true
+  commerceprofitlab:
+    enabled: true
+  inboxfornow:
+    enabled: true
+placements:
+  - id: clientops.tool.after-related
+    site: clientops
+    format: card
+    routeCategories:
+      - tool:*
+    enabled: true
+    noFillWeight: 0.5
+    version: 1
+  - id: clientops.guide.end
+    site: clientops
+    format: card
+    routeCategories:
+      - guide
+      - guide:*
+    enabled: true
+    version: 1
+  - id: clientops.site.footer
+    site: clientops
+    format: footer
+    routeCategories:
+      - tool:*
+      - guide
+      - guide:*
+      - home
+      - directory
+      - about
+      - trust
+    enabled: true
+    version: 1
+  - id: inboxfornow.usecase-guide.end
+    site: inboxfornow
+    format: card
+    routeCategories:
+      - usecase-guide
+    enabled: true
+    noFillWeight: 0.5
+    version: 1
+    notes: Rendered only in guideOnly branch
+  - id: clientops.about.projects
+    site: clientops
+    format: projects
+    routeCategories:
+      - about
+    enabled: true
+    version: 1
+  - id: supplycalc.calculator.page-end
+    site: supplycalc
+    format: card
+    routeCategories:
+      - calculator:*
+    enabled: true
+    version: 1
+  - id: supplycalc.guide.end
+    site: supplycalc
+    format: card
+    routeCategories:
+      - guide
+      - guide:*
+    enabled: true
+    version: 1
+  - id: supplycalc.site.footer
+    site: supplycalc
+    format: footer
+    routeCategories:
+      - home
+      - directory
+      - calculator:*
+      - guide
+      - guide:*
+      - saved
+      - about
+      - trust
+    enabled: true
+    version: 1
+  - id: supplycalc.about.projects
+    site: supplycalc
+    format: projects
+    routeCategories:
+      - about
+    enabled: true
+    version: 1
+  - id: commerceprofitlab.calculator.after-related
+    site: commerceprofitlab
+    format: card
+    routeCategories:
+      - calculator:*
+    enabled: true
+    version: 1
+  - id: commerceprofitlab.country.after-related
+    site: commerceprofitlab
+    format: card
+    routeCategories:
+      - calculator:*
+    enabled: true
+    version: 1
+  - id: commerceprofitlab.guide.end
+    site: commerceprofitlab
+    format: card
+    routeCategories:
+      - guide
+      - guide:*
+    enabled: true
+    version: 1
+  - id: commerceprofitlab.site.footer
+    site: commerceprofitlab
+    format: footer
+    routeCategories:
+      - home
+      - directory
+      - calculator:*
+      - guide
+      - guide:*
+      - about
+      - trust
+    enabled: true
+    version: 1
+  - id: commerceprofitlab.about.projects
+    site: commerceprofitlab
+    format: projects
+    routeCategories:
+      - about
+    enabled: true
+    version: 1
+  - id: inboxfornow.guide.end
+    site: inboxfornow
+    format: card
+    routeCategories:
+      - guide
+      - guide:*
+    enabled: true
+    version: 1
+  - id: inboxfornow.site.footer
+    site: inboxfornow
+    format: footer
+    routeCategories:
+      - directory
+      - guide
+      - guide:*
+      - about
+    enabled: true
+    version: 1
+  - id: inboxfornow.about.projects
+    site: inboxfornow
+    format: projects
+    routeCategories:
+      - about
+    enabled: true
+    version: 1

@@ -1,0 +1,24 @@
+{
+  "name": "portfolio-network",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": "^22.18.0 || >=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "validate": "node --experimental-strip-types scripts/validate.ts",
+    "build:manifest": "node --experimental-strip-types scripts/build-manifest.ts",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  }
+}
