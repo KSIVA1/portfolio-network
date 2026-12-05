@@ -6,3 +6,8 @@ coverage/
 !.env.example
 *.local
 .DS_Store
+
+# Generated reports can include private aggregate analytics.
+/reports/*.csv
+/reports/*.md
+!/reports/TEMPLATE.md

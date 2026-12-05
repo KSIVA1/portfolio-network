@@ -14,7 +14,8 @@
     "test": "vitest run",
     "build:package": "node scripts/build-validator.mjs && tsc -p tsconfig.build.json",
     "test:astro": "node scripts/test-astro.mjs",
-    "check:package": "npm run build:package && git diff --exit-code HEAD -- dist && git ls-files --others --exclude-standard -- dist | node -e \"if(require('node:fs').readFileSync(0,'utf8').trim()) process.exit(1)\""
+    "check:package": "npm run build:package && git diff --exit-code HEAD -- dist && git ls-files --others --exclude-standard -- dist | node -e \"if(require('node:fs').readFileSync(0,'utf8').trim()) process.exit(1)\"",
+    "report": "node --experimental-strip-types scripts/monthly-report.ts"
   },
   "devDependencies": {
     "@types/node": "26.6.11",
