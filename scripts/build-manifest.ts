@@ -1,3 +1,4 @@
+import { copyFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createManifest, writeManifest } from './manifest.ts';
@@ -11,6 +12,7 @@ try {
   const registry = await readRegistry(fileURLToPath(new URL('registry/', repositoryRoot)), publishedAt);
   const manifest = await createManifest(registry, commit, publishedAt);
   const output = await writeManifest(fileURLToPath(new URL('public/v1/', repositoryRoot)), manifest);
+  await copyFile(new URL('config/pages-headers', repositoryRoot), new URL('public/_headers', repositoryRoot));
   console.log('Manifest %s written (%d bytes, %d active campaigns).', output.version, output.size, manifest.campaigns.length);
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);
