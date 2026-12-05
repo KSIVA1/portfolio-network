@@ -12,8 +12,14 @@
   approvedLandingPaths:
     - /
     - /tools/base64/
+    - /tools/jwt-decoder/
+    - /guides/webhook-hmac-verification-checklist/
   directory: true
   owner: portfolio owner
+  monogram:
+    text: CO
+    bg: "#0070F3"
+    fg: "#000000"
 - id: supplycalc
   brand: SupplyCalc
   status: active
@@ -28,7 +34,12 @@
   approvedLandingPaths:
     - /
     - /concrete-calculator/
+    - /paint-calculator/
   directory: true
+  monogram:
+    text: SC
+    bg: "#00D4A4"
+    fg: "#0A0A0A"
 - id: commerceprofitlab
   brand: CommerceProfitLab
   status: active
@@ -43,7 +54,13 @@
   approvedLandingPaths:
     - /
     - /platforms/etsy-fee-calculator/
+    - /platforms/amazon-fba-calculator/
+    - /compare/
   directory: true
+  monogram:
+    text: CP
+    bg: "#533AFD"
+    fg: "#FFFFFF"
 - id: inboxfornow
   brand: InboxForNow
   status: active
@@ -60,3 +77,7 @@
     - /
     - /guides/testing-signup-emails/
   directory: true
+  monogram:
+    text: IF
+    bg: "#0A0A0A"
+    fg: "#FAFAFA"

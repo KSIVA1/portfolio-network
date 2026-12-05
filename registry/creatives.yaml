@@ -1,44 +1,110 @@
 - id: cr-cpl-etsy-a1
   campaign: cpl-seller-fees
   format: card
-  headline: Estimate Etsy selling fees
-  description: Review a sample fee and profit breakdown.
+  headline: Estimate Etsy fees before you price
+  description: See how listing, transaction and payment fees affect your estimated profit.
   cta: Try the Etsy fee calculator
   landingPath: /platforms/etsy-fee-calculator/
   image: null
-  status: draft
-  factsVerifiedAt: null
-  approvedBy: null
+  status: approved
+  factsVerifiedAt: 2026-12-05
+  approvedBy: KSIVA1
+- id: cr-cpl-fba-a1
+  campaign: cpl-seller-fees
+  format: card
+  headline: Estimate Amazon FBA profit per unit
+  description: Enter your price, package dimensions and weight to estimate FBA fees and profit.
+  cta: Try the Amazon FBA calculator
+  landingPath: /platforms/amazon-fba-calculator/
+  image: null
+  status: approved
+  factsVerifiedAt: 2026-12-05
+  approvedBy: KSIVA1
+- id: cr-cpl-compare-a1
+  campaign: cpl-seller-fees
+  format: card
+  headline: Compare seller fees across platforms
+  description: Enter your product costs once to compare estimated fees and profit side by side.
+  cta: Compare selling platforms
+  landingPath: /compare/
+  image: null
+  status: approved
+  factsVerifiedAt: 2026-12-05
+  approvedBy: KSIVA1
 - id: cr-ifn-test-a1
   campaign: ifn-test-signups
   format: card
-  headline: Test a signup flow
-  description: Read the guide to testing signup emails.
+  headline: Test signup emails with a temporary inbox
+  description: Follow a manual checklist for signup, verification and resend flows in an app you control.
   cta: Read the InboxForNow guide
   landingPath: /guides/testing-signup-emails/
   image: null
-  status: draft
-  factsVerifiedAt: null
-  approvedBy: null
+  status: approved
+  factsVerifiedAt: 2026-12-05
+  approvedBy: KSIVA1
 - id: cr-co-base64-a1
   campaign: clientops-dev-tools
   format: card
-  headline: Inspect Base64 text
-  description: Encode or decode a Base64 string in your browser.
-  cta: Try ClientOps Base64
+  headline: Encode or decode Base64 text
+  description: Convert text to and from Base64 or Base64URL in your browser.
+  cta: Open ClientOps Base64
   landingPath: /tools/base64/
   image: null
-  status: draft
-  factsVerifiedAt: null
-  approvedBy: null
+  status: approved
+  factsVerifiedAt: 2026-12-05
+  approvedBy: KSIVA1
+- id: cr-co-jwt-a1
+  campaign: clientops-dev-tools
+  format: card
+  headline: Read the header and claims in a JWT
+  description: Inspect the fields of a test token in your browser.
+  cta: Open the JWT decoder
+  landingPath: /tools/jwt-decoder/
+  image: null
+  status: approved
+  factsVerifiedAt: 2026-12-05
+  approvedBy: KSIVA1
+- id: cr-co-hmac-a1
+  campaign: clientops-dev-tools
+  format: card
+  headline: Debug a webhook signature mismatch
+  description: Review the request body, signature header and timestamp with a practical checklist.
+  cta: Read the HMAC checklist
+  landingPath: /guides/webhook-hmac-verification-checklist/
+  image: null
+  status: approved
+  factsVerifiedAt: 2026-12-05
+  approvedBy: KSIVA1
+- id: cr-co-suite-a1
+  campaign: clientops-dev-tools
+  format: card
+  headline: Tools for everyday developer tasks
+  description: Browse utilities for JSON, Base64, timestamps and regular expressions.
+  cta: Browse ClientOps tools
+  landingPath: /
+  image: null
+  status: approved
+  factsVerifiedAt: 2026-12-05
+  approvedBy: KSIVA1
 - id: cr-ifn-one-time-a1
   campaign: ifn-one-time-signups
   format: card
-  headline: Open a temporary inbox
-  description: Use a temporary inbox for a one-time signup.
+  headline: Get a temporary inbox for a one-time email
+  description: Receive a short-lived message without sharing your everyday email address.
   cta: Open InboxForNow
   landingPath: /
   image: null
-  status: draft
-  factsVerifiedAt: null
-  approvedBy: null
+  status: approved
+  factsVerifiedAt: 2026-12-05
+  approvedBy: KSIVA1
+- id: cr-ifn-selfdelete-a1
+  campaign: ifn-one-time-signups
+  format: card
+  headline: Receive one message in an expiring inbox
+  description: Access ends when the inbox expires. Use a permanent address if you might need account recovery.
+  cta: Get a temporary inbox
+  landingPath: /
+  image: null
+  status: approved
+  factsVerifiedAt: 2026-12-05
+  approvedBy: KSIVA1

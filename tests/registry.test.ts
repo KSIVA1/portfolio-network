@@ -21,10 +21,9 @@ async function scratch<T>(run: (dir: string) => Promise<T>): Promise<T> {
   }
 }
 
-async function mutateSeed<K extends keyof Registry>(
+async function updateRegistryFile<K extends keyof Registry>(
   directory: string, name: K, change: (input: Registry[K]) => void,
 ) {
-  await cp(seedDirectory, directory, { recursive: true });
   const file = join(directory, name + '.yaml');
   const value = parse(await readFile(file, 'utf8')) as Registry[K];
   change(value);
@@ -36,7 +35,8 @@ describe('registry rejects unsafe or inconsistent input', () => {
     name: string, file: K, change: (input: Registry[K]) => void, expected: RegExp,
   ) {
     it(name, () => scratch(async directory => {
-      await mutateSeed(directory, file, change);
+      await cp(seedDirectory, directory, { recursive: true });
+      await updateRegistryFile(directory, file, change);
       await expect(readRegistry(directory, date)).rejects.toThrow(expected);
     }));
   }
@@ -57,10 +57,18 @@ describe('registry rejects unsafe or inconsistent input', () => {
   rejects('rejects a wrong creative reference', 'campaigns', campaigns => {
     campaigns[0].creatives = [campaigns[1].creatives[0]];
   }, /different campaign/);
-  rejects('rejects unapproved creatives on an active campaign', 'campaigns', campaigns => {
-    campaigns[0].status = 'active';
-    campaigns[0].approvedBy = 'Test reviewer';
-  }, /requires approved creatives/);
+  it('rejects unapproved creatives on an active campaign', () => scratch(async directory => {
+    await cp(seedDirectory, directory, { recursive: true });
+    await updateRegistryFile(directory, 'campaigns', campaigns => {
+      campaigns[0].status = 'active';
+      campaigns[0].approvedBy = 'Test reviewer';
+    });
+    await updateRegistryFile(directory, 'creatives', creatives => {
+      creatives[0].status = 'draft';
+      creatives[0].approvedBy = null;
+    });
+    await expect(readRegistry(directory, date)).rejects.toThrow(/requires approved creatives/);
+  }));
   rejects('rejects inverted campaign dates', 'campaigns', campaigns => {
     campaigns[0].startsAt = campaigns[0].endsAt;
   }, /start must precede/);
@@ -89,7 +97,7 @@ describe('registry rejects unsafe or inconsistent input', () => {
 });
 
 describe('resolved manifest', () => {
-  it('keeps draft campaigns and registry-only data out of the inactive seed manifest', async () => {
+  it('keeps inactive campaigns and registry-only data out of the inactive seed manifest', async () => {
     const registry = await readRegistry(seedDirectory, date);
     const manifest = await createManifest(registry, commit, date);
     expect(manifest.network.enabled).toBe(false);
@@ -108,9 +116,11 @@ describe('resolved manifest', () => {
     const creatives = parse(await readFile(creativeFile, 'utf8')) as Registry['creatives'];
     campaigns[0].status = 'active';
     campaigns[0].approvedBy = 'Test reviewer';
-    creatives[0].status = 'approved';
-    creatives[0].factsVerifiedAt = '2027-01-11';
-    creatives[0].approvedBy = 'Test reviewer';
+    for (const creative of creatives.filter(entry => campaigns[0].creatives.includes(entry.id))) {
+      creative.status = 'approved';
+      creative.factsVerifiedAt = '2027-01-11';
+      creative.approvedBy = 'Test reviewer';
+    }
     await Promise.all([writeFile(campaignFile, stringify(campaigns)), writeFile(creativeFile, stringify(creatives))]);
     const manifest = await createManifest(await readRegistry(directory, date), commit, date);
     expect(manifest.campaigns).toHaveLength(1);
