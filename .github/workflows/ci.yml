@@ -27,6 +27,7 @@ jobs:
       - run: npm run validate
       - run: npm test -- --coverage
       - run: npm run build:manifest
+      - run: node --experimental-strip-types scripts/preview.ts --fixture
       - run: npm run check:package
 
   astro:
