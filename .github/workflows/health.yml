@@ -19,7 +19,9 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version-file: .nvmrc
-      - run: node --experimental-strip-types scripts/report.ts
+      - run: node --experimental-strip-types --test tests/live/canonical.test.ts
+      - if: always()
+        run: node --experimental-strip-types scripts/report.ts
         env:
           NETWORK_MANIFEST_URL: ${{ vars.NETWORK_MANIFEST_URL }}
       - if: always()
