@@ -1,0 +1,28 @@
+---
+import { directoryLinks } from 'portfolio-network/core';
+import type { NetworkResult, PlacementId, RouteCategory } from 'portfolio-network/core';
+
+interface Props {
+  network: NetworkResult;
+  placement: PlacementId;
+  routeCategory: RouteCategory;
+  routeKey: string;
+  headingLevel?: 2 | 3;
+  ownershipCopy: string;
+  class?: string;
+}
+
+const { network, placement, routeCategory, routeKey, headingLevel = 2, ownershipCopy, class: className } = Astro.props;
+const links = directoryLinks(network, { placementId: placement, routeCategory, routeKey }, 'projects');
+const headingId = 'pn-h-' + placement;
+const Heading = headingLevel === 3 ? 'h3' : 'h2';
+---
+{network.status === 'ok' && links.length > 0 && (
+  <section class:list={['pn-projects', className]} aria-labelledby={headingId} data-pn-mv={network.manifest.meta.version}>
+    <Heading id={headingId}>Our other projects</Heading>
+    <p>{ownershipCopy}</p>
+    <ul>
+      {links.map(({ asset, href }) => <li><a href={href}>{asset.brand}</a> — {asset.descriptor}</li>)}
+    </ul>
+  </section>
+)}

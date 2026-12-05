@@ -1,0 +1,26 @@
+---
+import { directoryLinks } from 'portfolio-network/core';
+import type { NetworkResult, PlacementId, RouteCategory } from 'portfolio-network/core';
+
+interface Props {
+  network: NetworkResult;
+  placement: PlacementId;
+  routeCategory: RouteCategory;
+  routeKey: string;
+  class?: string;
+}
+
+const { network, placement, routeCategory, routeKey, class: className } = Astro.props;
+const links = directoryLinks(network, { placementId: placement, routeCategory, routeKey }, 'footer');
+const meta = network.status === 'ok' ? network.manifest : null;
+---
+{meta && links.length > 0 && (
+  <nav class:list={['pn-footer', className]} aria-label={meta.network.footerHeading} data-pn-mv={meta.meta.version}>
+    <p>{meta.network.footerHeading}</p>
+    <ul>
+      {links.map(({ asset, href }) => (
+        <li><a rel="nofollow" data-pn-cmp="directory" data-pn-pl={placement} data-pn-dst={asset.id} href={href}>{asset.brand}</a> — {asset.descriptor}</li>
+      ))}
+    </ul>
+  </nav>
+)}

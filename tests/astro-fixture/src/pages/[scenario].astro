@@ -1,0 +1,79 @@
+---
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { loadNetwork } from 'portfolio-network/core';
+import { NetworkCard, NetworkFooter, NetworkProjects } from 'portfolio-network/astro';
+import 'portfolio-network/astro/network.css';
+
+export async function getStaticPaths() {
+  const directory = process.env.PN_FIXTURE_DIR!;
+  const manifestUrl = 'https://fixtures.example.invalid/v1/manifest.json';
+  const scenarios = [
+    'valid', 'dark', 'empty', 'expired', 'global-off', 'site-off', 'placement-off',
+    'malicious-href', 'self-promo', 'future-major', 'oversized', 'reciprocal',
+    'ending-soon', 'unrelated', 'cold-start', 'timeout', 'locally-disabled',
+  ];
+  const originalFetch = globalThis.fetch;
+  try {
+    const paths = [];
+    for (const scenario of scenarios) {
+      const base = ['dark', 'timeout', 'locally-disabled'].includes(scenario) ? 'valid' : scenario;
+      const file = await readFile(join(directory, base + '.json'), 'utf8');
+      const recipe = scenario === 'oversized' ? JSON.parse(file) : null;
+      const body = recipe ? (await readFile(join(directory, recipe.base), 'utf8')).padEnd(recipe.paddedUtf8Bytes, ' ') : file;
+      globalThis.fetch = async (input, init) => {
+        if (String(input) !== manifestUrl) throw new Error('Unexpected fixture request');
+        if (scenario === 'locally-disabled') throw new Error('Disabled loader attempted a fetch');
+        if (scenario === 'timeout') {
+          return new Promise((_, reject) =>
+            init?.signal?.addEventListener('abort', () => reject(new Error('Fixture aborted')), { once: true }),
+          );
+        }
+        return new Response(body);
+      };
+      const site = scenario === 'reciprocal' ? 'inboxfornow' : scenario === 'cold-start' ? 'supplycalc' : 'clientops';
+      const network = await loadNetwork({
+        site, url: manifestUrl, now: new Date('2027-01-11T00:00:00Z'),
+        timeoutMs: scenario === 'timeout' ? 15 : 4000, disabled: scenario === 'locally-disabled',
+      });
+      paths.push({ params: { scenario }, props: { network, scenario, site } });
+    }
+    return paths;
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+}
+
+const { network, scenario, site } = Astro.props;
+const isInbox = site === 'inboxfornow';
+const isCalculator = site === 'supplycalc';
+const routeKey = isInbox ? '/guides/testing-signup-emails/' : isCalculator ? '/garden-fixture/' : '/tools/json-formatter/';
+const routeCategory = isInbox ? 'guide:developer' : isCalculator ? 'calculator:concrete' : 'tool:json';
+const card = isInbox ? 'inboxfornow.guide.end' : isCalculator ? 'supplycalc.calculator.page-end' : 'clientops.tool.after-related';
+---
+<!doctype html>
+<html lang="en" data-theme={scenario === 'dark' ? 'dark' : 'light'}>
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><title>Portfolio Network fixture</title></head>
+  <body>
+    <main>
+      <h1>Example tool</h1>
+      {scenario === 'dark' && <h2>Related tools</h2>}
+      <NetworkCard network={network} placement={card} routeCategory={routeCategory} routeKey={routeKey}
+        sourceBrand="ClientOps Devtools" headingLevel={scenario === 'dark' ? 3 : 2} />
+      <NetworkProjects network={network} placement="clientops.about.projects" routeCategory="about" routeKey="/about/"
+        ownershipCopy="ClientOps Devtools and the tools below have the same owner." />
+    </main>
+    <footer><NetworkFooter network={network} placement="clientops.site.footer" routeCategory={routeCategory} routeKey={routeKey} /></footer>
+  </body>
+</html>
+<style is:global>
+  body { margin: 16px; background: var(--pn-bg, white); color: var(--pn-fg, #18212b); }
+  html[data-theme='dark'] {
+    --pn-bg: #14181e;
+    --pn-fg: #edf2f6;
+    --pn-muted: #b5c0cb;
+    --pn-accent: #cbe4fc;
+    --pn-accent-fg: #14212b;
+    --pn-focus: #d2eafc;
+  }
+</style>

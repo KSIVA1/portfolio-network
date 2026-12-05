@@ -1,0 +1,44 @@
+---
+import { selectCampaign } from 'portfolio-network/core';
+import type { NetworkResult, PlacementId, RouteCategory } from 'portfolio-network/core';
+
+interface Props {
+  network: NetworkResult;
+  placement: PlacementId;
+  routeCategory: RouteCategory;
+  routeKey: string;
+  sourceBrand: string;
+  headingLevel?: 2 | 3;
+  class?: string;
+  showMonogram?: boolean;
+}
+
+const {
+  network, placement, routeCategory, routeKey, sourceBrand,
+  headingLevel = 2, class: className, showMonogram = true,
+} = Astro.props;
+const selection = selectCampaign(network, { placementId: placement, routeCategory, routeKey });
+const card = network.status === 'ok' && selection.kind === 'fill' ? { ...selection, manifest: network.manifest } : null;
+const headingId = 'pn-h-' + placement;
+const Heading = headingLevel === 3 ? 'h3' : 'h2';
+const monogram = showMonogram ? card?.asset.monogram : undefined;
+const host = card ? new URL(card.asset.origin).hostname : '';
+const ownership = card?.manifest.network.ownershipLine.replaceAll('{sourceBrand}', () => sourceBrand);
+---
+{card && (
+  <aside class:list={['pn-card', className]} aria-labelledby={headingId} data-pn-mv={card.manifest.meta.version}>
+    <p class="pn-eyebrow">{card.manifest.network.label}</p>
+    <div class:list={['pn-row', { 'pn-row-mono': monogram }]}>
+      {monogram && <span class="pn-mono" aria-hidden="true" style={`--pn-mono-bg:${monogram.bg};--pn-mono-fg:${monogram.fg}`}>{monogram.text}</span>}
+      <div>
+        <Heading id={headingId} class="pn-title">{card.creative.headline}</Heading>
+        <p class="pn-desc">{card.creative.description}</p>
+        <a class="pn-cta" rel="sponsored" data-pn-cmp={card.campaign} data-pn-cr={card.creative.id}
+          data-pn-pl={placement} data-pn-dst={card.asset.id} href={card.href}>
+          {card.creative.cta} <span class="pn-host">· {host}</span>
+        </a>
+      </div>
+    </div>
+    <p class="pn-own">{ownership}</p>
+  </aside>
+)}
