@@ -1,0 +1,79 @@
+# Draft examples. Dates are placeholders and require approval before activation.
+- id: cpl-seller-fees
+  destination: commerceprofitlab
+  status: draft
+  publishers:
+    - clientops
+  placements:
+    - clientops.tool.after-related
+    - clientops.guide.end
+  priority: 1
+  growthBoost: 1
+  boostExpiresAt: null
+  startsAt: 2027-01-01T00:00:00Z
+  endsAt: 2027-04-01T00:00:00Z
+  timeZone: UTC
+  creatives:
+    - cr-cpl-etsy-a1
+  excludeRouteCategories:
+    - tool:security
+    - tool:hash
+  approvedBy: null
+- id: ifn-test-signups
+  destination: inboxfornow
+  status: draft
+  publishers:
+    - clientops
+  placements:
+    - clientops.tool.after-related
+    - clientops.guide.end
+  priority: 1
+  growthBoost: 1
+  boostExpiresAt: null
+  startsAt: 2027-01-01T00:00:00Z
+  endsAt: 2027-04-01T00:00:00Z
+  timeZone: UTC
+  creatives:
+    - cr-ifn-test-a1
+  excludeRouteCategories: []
+  approvedBy: null
+- id: clientops-dev-tools
+  destination: clientops
+  status: draft
+  publishers:
+    - inboxfornow
+  placements:
+    - inboxfornow.guide.end
+    - inboxfornow.usecase-guide.end
+  priority: 1
+  growthBoost: 1
+  boostExpiresAt: null
+  startsAt: 2027-01-01T00:00:00Z
+  endsAt: 2027-04-01T00:00:00Z
+  timeZone: UTC
+  creatives:
+    - cr-co-base64-a1
+  excludeRouteCategories: []
+  approvedBy: null
+- id: ifn-one-time-signups
+  destination: inboxfornow
+  status: draft
+  publishers:
+    - supplycalc
+    - commerceprofitlab
+  placements:
+    - supplycalc.calculator.page-end
+    - supplycalc.guide.end
+    - commerceprofitlab.calculator.after-related
+    - commerceprofitlab.country.after-related
+    - commerceprofitlab.guide.end
+  priority: 1
+  growthBoost: 1
+  boostExpiresAt: null
+  startsAt: 2027-01-01T00:00:00Z
+  endsAt: 2027-04-01T00:00:00Z
+  timeZone: UTC
+  creatives:
+    - cr-ifn-one-time-a1
+  excludeRouteCategories: []
+  approvedBy: null

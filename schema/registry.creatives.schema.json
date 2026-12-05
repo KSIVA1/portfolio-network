@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "registry.creatives",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "headline",
+      "description",
+      "cta",
+      "campaign",
+      "format",
+      "landingPath",
+      "image",
+      "status",
+      "factsVerifiedAt",
+      "approvedBy"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40,
+        "pattern": "^cr-[a-z0-9-]+-[a-z][0-9]+$"
+      },
+      "headline": {
+        "allOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "pattern": "^[^<>\\u0000-\\u001f\\u007f]+$"
+          },
+          {
+            "not": {
+              "type": "string",
+              "pattern": "(?:[Hh][Tt][Tt][Pp][Ss]?:|[Ww][Ww][Ww]\\.)"
+            }
+          }
+        ]
+      },
+      "description": {
+        "allOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[^<>\\u0000-\\u001f\\u007f]+$"
+          },
+          {
+            "not": {
+              "type": "string",
+              "pattern": "(?:[Hh][Tt][Tt][Pp][Ss]?:|[Ww][Ww][Ww]\\.)"
+            }
+          }
+        ]
+      },
+      "cta": {
+        "allOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "pattern": "^[^<>\\u0000-\\u001f\\u007f]+$"
+          },
+          {
+            "not": {
+              "type": "string",
+              "pattern": "(?:[Hh][Tt][Tt][Pp][Ss]?:|[Ww][Ww][Ww]\\.)"
+            }
+          }
+        ]
+      },
+      "campaign": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40,
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+){1,5}$"
+      },
+      "format": {
+        "const": "card"
+      },
+      "landingPath": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "pattern": "^/(?:[a-z0-9_-]+(?:/[a-z0-9_-]+)*/?)?$"
+      },
+      "image": {
+        "type": "null"
+      },
+      "status": {
+        "enum": [
+          "draft",
+          "approved",
+          "retired"
+        ]
+      },
+      "factsVerifiedAt": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "format": "date"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "approvedBy": {
+        "anyOf": [
+          {
+            "allOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[^<>\\u0000-\\u001f\\u007f]+$"
+              },
+              {
+                "not": {
+                  "type": "string",
+                  "pattern": "(?:[Hh][Tt][Tt][Pp][Ss]?:|[Ww][Ww][Ww]\\.)"
+                }
+              }
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "approved"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "approvedBy": {
+              "allOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "pattern": "^[^<>\\u0000-\\u001f\\u007f]+$"
+                },
+                {
+                  "not": {
+                    "type": "string",
+                    "pattern": "(?:[Hh][Tt][Tt][Pp][Ss]?:|[Ww][Ww][Ww]\\.)"
+                  }
+                }
+              ]
+            },
+            "factsVerifiedAt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10,
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "format": "date"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "minItems": 0,
+  "maxItems": 2400
+}

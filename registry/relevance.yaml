@@ -1,0 +1,39 @@
+- source: clientops
+  destination: inboxfornow
+  routeCategories:
+    - tool:*
+    - guide
+  r: 2
+- source: clientops
+  destination: commerceprofitlab
+  routeCategories:
+    - tool:json
+    - tool:convert
+    - tool:format
+    - tool:text
+    - guide
+  r: 1
+- source: supplycalc
+  destination: inboxfornow
+  routeCategories:
+    - calculator:*
+    - guide
+  r: 1
+- source: commerceprofitlab
+  destination: inboxfornow
+  routeCategories:
+    - calculator:*
+    - guide
+  r: 1
+- source: inboxfornow
+  destination: clientops
+  routeCategories:
+    - guide:developer
+  r: 2
+- source: inboxfornow
+  destination: clientops
+  routeCategories:
+    - guide
+    - usecase-guide
+    - about
+  r: 1

@@ -1,0 +1,22 @@
+schemaVersion: 1
+enabled: false
+label: From our network
+footerHeading: Our other free tools
+ownershipLine: Built by the same maker as {sourceBrand}.
+policy:
+  epsilon: 0.1
+  relevanceThreshold: 1
+  bounds:
+    priority:
+      - 0.5
+      - 2
+    growthBoost:
+      - 1
+      - 1.5
+    performance:
+      - 0.8
+      - 1.25
+  maxBoostDays: 90
+  expiryLookaheadDays: 7
+  manifestTtlDays: 90
+allowedUtmMedium: network

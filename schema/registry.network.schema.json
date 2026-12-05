@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "registry.network",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "enabled",
+    "label",
+    "footerHeading",
+    "ownershipLine",
+    "policy",
+    "allowedUtmMedium"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "label": {
+      "allOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[^<>\\u0000-\\u001f\\u007f]+$"
+        },
+        {
+          "not": {
+            "type": "string",
+            "pattern": "(?:[Hh][Tt][Tt][Pp][Ss]?:|[Ww][Ww][Ww]\\.)"
+          }
+        }
+      ]
+    },
+    "footerHeading": {
+      "allOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[^<>\\u0000-\\u001f\\u007f]+$"
+        },
+        {
+          "not": {
+            "type": "string",
+            "pattern": "(?:[Hh][Tt][Tt][Pp][Ss]?:|[Ww][Ww][Ww]\\.)"
+          }
+        }
+      ]
+    },
+    "ownershipLine": {
+      "allOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[^<>\\u0000-\\u001f\\u007f]+$"
+        },
+        {
+          "not": {
+            "type": "string",
+            "pattern": "(?:[Hh][Tt][Tt][Pp][Ss]?:|[Ww][Ww][Ww]\\.)"
+          }
+        }
+      ]
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "epsilon",
+        "relevanceThreshold",
+        "expiryLookaheadDays",
+        "bounds",
+        "maxBoostDays",
+        "manifestTtlDays"
+      ],
+      "properties": {
+        "epsilon": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "relevanceThreshold": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "expiryLookaheadDays": {
+          "type": "integer",
+          "minimum": 7,
+          "maximum": 30
+        },
+        "bounds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "priority",
+            "growthBoost",
+            "performance"
+          ],
+          "properties": {
+            "priority": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "const": 0.5
+                },
+                {
+                  "const": 2
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "growthBoost": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "const": 1
+                },
+                {
+                  "const": 1.5
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "performance": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "const": 0.8
+                },
+                {
+                  "const": 1.25
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "maxBoostDays": {
+          "const": 90
+        },
+        "manifestTtlDays": {
+          "const": 90
+        }
+      }
+    },
+    "allowedUtmMedium": {
+      "const": "network"
+    }
+  }
+}

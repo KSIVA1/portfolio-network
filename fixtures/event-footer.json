@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "type": "network_click",
+  "src": "clientops",
+  "dst": "commerceprofitlab",
+  "pl": "clientops.site.footer",
+  "cmp": "directory",
+  "mv": "2027-01-11.1-3f9c2ab",
+  "rc": "tool:json"
+}

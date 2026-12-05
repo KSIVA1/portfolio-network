@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "version": "2027-01-11.1-3f9c2ab",
+    "commit": "3f9c2ab000000000000000000000000000000000",
+    "publishedAt": "2027-01-11T00:00:00Z",
+    "expiresAt": "2027-04-11T00:00:00Z",
+    "minPackage": "1.0.0",
+    "generator": "portfolio-network/scripts/build-manifest.ts"
+  },
+  "network": {
+    "enabled": true,
+    "label": "From our network",
+    "footerHeading": "Our other free tools",
+    "ownershipLine": "Built by the same maker as {sourceBrand}.",
+    "policy": {
+      "epsilon": 0.1,
+      "relevanceThreshold": 1,
+      "expiryLookaheadDays": 7
+    }
+  },
+  "publishers": {},
+  "assets": [],
+  "placements": [],
+  "relevance": [],
+  "campaigns": []
+}

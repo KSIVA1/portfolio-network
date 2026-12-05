@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "type": "network_click",
+  "src": "clientops",
+  "dst": "commerceprofitlab",
+  "pl": "clientops.tool.after-related",
+  "cmp": "cpl-seller-fees",
+  "cr": "cr-cpl-etsy-a1",
+  "mv": "2027-01-11.1-3f9c2ab",
+  "rc": "tool:json"
+}
