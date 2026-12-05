@@ -1,7 +1,7 @@
-# Draft examples. Dates are placeholders and require approval before activation.
+# Copy and placements approved. Dates are placeholders until activation is approved.
 - id: cpl-seller-fees
   destination: commerceprofitlab
-  status: draft
+  status: approved
   publishers:
     - clientops
   placements:
@@ -15,13 +15,15 @@
   timeZone: UTC
   creatives:
     - cr-cpl-etsy-a1
+    - cr-cpl-fba-a1
+    - cr-cpl-compare-a1
   excludeRouteCategories:
     - tool:security
     - tool:hash
-  approvedBy: null
+  approvedBy: KSIVA1
 - id: ifn-test-signups
   destination: inboxfornow
-  status: draft
+  status: approved
   publishers:
     - clientops
   placements:
@@ -36,10 +38,10 @@
   creatives:
     - cr-ifn-test-a1
   excludeRouteCategories: []
-  approvedBy: null
+  approvedBy: KSIVA1
 - id: clientops-dev-tools
   destination: clientops
-  status: draft
+  status: approved
   publishers:
     - inboxfornow
   placements:
@@ -53,11 +55,14 @@
   timeZone: UTC
   creatives:
     - cr-co-base64-a1
+    - cr-co-jwt-a1
+    - cr-co-hmac-a1
+    - cr-co-suite-a1
   excludeRouteCategories: []
-  approvedBy: null
+  approvedBy: KSIVA1
 - id: ifn-one-time-signups
   destination: inboxfornow
-  status: draft
+  status: approved
   publishers:
     - supplycalc
     - commerceprofitlab
@@ -67,7 +72,7 @@
     - commerceprofitlab.calculator.after-related
     - commerceprofitlab.country.after-related
     - commerceprofitlab.guide.end
-  priority: 1
+  priority: 0.8
   growthBoost: 1
   boostExpiresAt: null
   startsAt: 2027-01-01T00:00:00Z
@@ -75,5 +80,6 @@
   timeZone: UTC
   creatives:
     - cr-ifn-one-time-a1
+    - cr-ifn-selfdelete-a1
   excludeRouteCategories: []
-  approvedBy: null
+  approvedBy: KSIVA1

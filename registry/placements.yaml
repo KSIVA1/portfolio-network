@@ -24,6 +24,7 @@ placements:
       - guide:*
     enabled: true
     version: 1
+    noFillWeight: 0.5
   - id: clientops.site.footer
     site: clientops
     format: footer
@@ -139,6 +140,7 @@ placements:
       - guide:*
     enabled: true
     version: 1
+    noFillWeight: 0.5
   - id: inboxfornow.site.footer
     site: inboxfornow
     format: footer

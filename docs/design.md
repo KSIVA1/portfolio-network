@@ -14,8 +14,8 @@ metadata and audience tags stay out of the resolved artifact.
 | `campaigns.yaml` | Campaign lifecycle, allowed placements and effective dates |
 | `creatives.yaml` | Reviewed text, CTA and relative destination paths |
 
-The seed registry uses example draft copy and placeholder dates. Promotion
-delivery is disabled. The compiler emits active campaigns with approved
+The registry contains reviewed copy and placeholder dates. Promotion delivery
+is disabled. The compiler emits active campaigns with approved
 creatives and exact HTTPS links derived from their destination allowlists.
 Schema versions also apply to the fixtures and click event definitions. Fixtures
 contain synthetic test data. Loader and selector behaviors described below
