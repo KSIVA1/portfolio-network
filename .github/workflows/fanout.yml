@@ -6,6 +6,7 @@ on:
     paths: ['registry/**']
   schedule:
     - cron: '17 14 * * 2'
+    - cron: '30 20 3 1 *' # Rebuild after the 28-day pilot cutoff on January 3, 2027
   workflow_dispatch:
     inputs:
       dry_run:
@@ -32,8 +33,13 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-      - run: node --experimental-strip-types scripts/fanout.ts
+      - run: |
+          if [[ "$FANOUT_SCHEDULE" == '30 20 3 1 *' && "$(date -u +%F)" != '2027-01-03' ]]; then
+            exit 0
+          fi
+          node --experimental-strip-types scripts/fanout.ts
         env:
+          FANOUT_SCHEDULE: ${{ github.event.schedule }}
           NETWORK_MANIFEST_URL: ${{ vars.NETWORK_MANIFEST_URL }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
           HOOK_CLIENTOPS: ${{ secrets.HOOK_CLIENTOPS }}
