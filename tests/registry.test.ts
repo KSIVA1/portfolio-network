@@ -97,8 +97,10 @@ describe('registry rejects unsafe or inconsistent input', () => {
 });
 
 describe('resolved manifest', () => {
-  it('keeps inactive campaigns and registry-only data out of the inactive seed manifest', async () => {
+  it('keeps inactive campaigns and registry-only data out of a disabled manifest', async () => {
     const registry = await readRegistry(seedDirectory, date);
+    registry.network.enabled = false;
+    registry.campaigns = registry.campaigns.map(campaign => ({ ...campaign, status: 'approved' }));
     const manifest = await createManifest(registry, commit, date);
     expect(manifest.network.enabled).toBe(false);
     expect(manifest.campaigns).toEqual([]);
@@ -136,7 +138,7 @@ describe('resolved manifest', () => {
     const original = await readFile(latest, 'utf8');
     expect(await readFile(versioned, 'utf8')).toBe(original);
     await expect(writeManifest(directory, manifest)).resolves.toEqual(info);
-    await expect(writeManifest(directory, { ...manifest, network: { ...manifest.network, enabled: true } }))
+    await expect(writeManifest(directory, { ...manifest, network: { ...manifest.network, enabled: !manifest.network.enabled } }))
       .rejects.toThrow(/Existing manifest version has different contents/);
     expect(await readFile(latest, 'utf8')).toBe(original);
   }));

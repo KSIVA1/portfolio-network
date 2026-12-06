@@ -1,5 +1,5 @@
 schemaVersion: 1
-enabled: false
+enabled: true
 label: From our network
 footerHeading: Our other free tools
 ownershipLine: Built by the same maker as {sourceBrand}.
